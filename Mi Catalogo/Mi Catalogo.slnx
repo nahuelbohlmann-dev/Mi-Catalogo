@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="Business/Business.csproj" />
-  <Project Path="Datos/Datos.csproj" />
-  <Project Path="Dominio/Dominio.csproj" />
-  <Project Path="Mi Catalogo/Mi Catalogo.csproj" />
+  <Project Path="Business/Business.csproj" Id="8d56fdce-537d-4f61-a76e-ef292db2423e" />
+  <Project Path="Datos/Datos.csproj" Id="5b60a0ba-c51f-4a6d-b718-f3964c6eee0a" />
+  <Project Path="Dominio/Dominio.csproj" Id="46ecd550-39f8-4d75-87bf-b4513766e9a1" />
+  <Project Path="Mi Catalogo/Mi Catalogo.csproj" Id="ce62291b-5bd4-4f62-8da9-dfbd66026977" />
 </Solution>
