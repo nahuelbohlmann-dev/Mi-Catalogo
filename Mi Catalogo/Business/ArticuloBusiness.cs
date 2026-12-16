@@ -16,28 +16,28 @@ namespace Business
         {
             List<Articulo> lista = new List<Articulo>();
             AccesoDatos datos = new AccesoDatos();
-            SqlDataReader lector = datos.Lector;
 
-            datos.establecerConsulta("Select A.Id, Codigo, Nombre, A.Descripcion, M.Descripcion, C.Descripcion, ImagenUrl, Precio From ARTICULOS A, MARCAS M, CATEGORIAS C Where A.IdMarca = M.Id AND A.IdCategoria = C.Id");
-            datos.ejecutarLectura();
 
             try
             {
+                datos.establecerConsulta("Select A.Id Id, Codigo, Nombre, A.Descripcion Detalles, M.Descripcion NombreMarca, C.Descripcion NombreDescripcion, ImagenUrl, Precio From ARTICULOS A, MARCAS M, CATEGORIAS C Where A.IdMarca = M.Id AND A.IdCategoria = C.Id");
+                datos.ejecutarLectura();
+
                 //se lee registro del articulo y se lo guarda en una variable auxiliar instanciada por cada registro
                 //y se la añade a lista
-                while (lector.Read())
+                while (datos.Lector.Read())
                 {
                     Articulo aux = new Articulo();
-                    aux.Id = (int)lector["A.Id"];
-                    aux.Codigo = (int)lector["Codigo"];
-                    aux.Nombre = (string)lector["Nombre"];
-                    aux.Descripcion = (string)lector["A.Descripcion"];
+                    aux.Id = (int)datos.Lector["Id"];
+                    aux.Codigo = (string)datos.Lector["Codigo"];
+                    aux.Nombre = (string)datos.Lector["Nombre"];
+                    aux.Descripcion = (string)datos.Lector["Detalles"];
                     aux.Marca = new Marca();
-                    aux.Marca.Descripcion = (string)lector["M.Descripcion"];
+                    aux.Marca.Descripcion = (string)datos.Lector["NombreMarca"];
                     aux.Categoria = new Categoria();
-                    aux.Categoria.Descripcion = (string)lector["C.Descripcion"];
-                    aux.ImagenUrl = (string)lector["ImagenUrl"];
-                    aux.Precio = (int)lector["Precio"];
+                    aux.Categoria.Descripcion = (string)datos.Lector["NombreDescripcion"];
+                    aux.ImagenUrl = (string)datos.Lector["ImagenUrl"];
+                    aux.Precio = (decimal)datos.Lector["Precio"];
 
 
                     //añado elemento

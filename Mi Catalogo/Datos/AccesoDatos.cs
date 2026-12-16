@@ -51,7 +51,7 @@ namespace Datos
             {
                 conexion.Open();
                 //se ejecuta lectura
-                comando.ExecuteReader();
+                lector = comando.ExecuteReader();
             }
             catch (Exception ex)
             {
