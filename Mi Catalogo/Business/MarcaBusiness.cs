@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Dominio;
 using Datos;
-using System.Data.SqlClient;
 
 namespace Business
 {
@@ -15,18 +14,17 @@ namespace Business
         {
             List<Marca> lista = new List<Marca>();
             AccesoDatos datos = new AccesoDatos();
-            SqlDataReader lector = datos.Lector;
 
             try
             {
                 datos.establecerConsulta("Select Id, Descripcion From MARCAS");
                 datos.ejecutarLectura();
 
-                while(lector.Read())
+                while(datos.Lector.Read())
                 {
                     Marca aux = new Marca();
-                    aux.Id = (int)lector["Id"];
-                    aux.Descripcion = (string)lector["Descripcion"];
+                    aux.Id = (int)datos.Lector["Id"];
+                    aux.Descripcion = (string)datos.Lector["Descripcion"];
 
                     lista.Add(aux);
                 }

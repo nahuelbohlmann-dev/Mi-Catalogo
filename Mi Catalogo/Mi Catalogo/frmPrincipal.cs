@@ -15,6 +15,8 @@ namespace Mi_Catalogo
     public partial class frmPrincipal : Form
     {
         private List<Articulo> lista_art;
+        private List<Categoria> lista_cat;
+        private List<Marca> lista_mar;
         public frmPrincipal()
         {
             InitializeComponent();
@@ -30,7 +32,11 @@ namespace Mi_Catalogo
 
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
-            Cargar();
+            cbVista.Items.Add("Articulos");
+            cbVista.Items.Add("Categorias");
+            cbVista.Items.Add("Marcas");
+            cbVista.SelectedIndex = 0; //para obligar que comience con el primer con el item
+            Cargar(1);
         }
 
         //se pasa la url de la imagen
@@ -46,20 +52,85 @@ namespace Mi_Catalogo
             }
         }
 
-        private void Cargar()
+        private void Cargar(int tipo)
         {
-            try
+            switch(tipo)
             {
-                ArticuloBusiness art_business = new ArticuloBusiness();
-                lista_art = art_business.Listar();
-                dgvArticulos.DataSource = art_business.Listar();
-                OcultarColumnas();
-                CargarImagen(lista_art[0].ImagenUrl);
-            }
-            catch (Exception ex)
-            {
+                case 1: //mostrar vista de articulos
+                    ArticuloBusiness art_business = new ArticuloBusiness();
 
-                MessageBox.Show("No se pudieron cargar articulos en la vista:\n " + ex.ToString());
+                    try
+                    {
+                        lista_art = art_business.Listar();
+                        dgvArticulos.DataSource = art_business.Listar();
+                        OcultarColumnas();
+                        CargarImagen(lista_art[0].ImagenUrl);
+
+                        //cambiar visibilidad de datagridviews
+                        dgvArticulos.Visible = true;
+                        dgvCategorias.Visible = false;
+                        dgvMarcas.Visible = false;
+
+                        //cambiar visibilidad de pictureboxs
+                        pbxArticulo.Visible = true;
+                        //pbxMarca.Visible = false;
+                    }
+                    catch (Exception ex)
+                    {
+
+                        MessageBox.Show("No se pudieron cargar articulos en la vista:\n " + ex.ToString());
+                    }
+                    break;
+                case 2: //mostrar vista de categorias
+                    CategoriaBusiness cat_business = new CategoriaBusiness();
+
+                    try
+                    {
+                        lista_cat = cat_business.Listar();
+                        dgvCategorias.DataSource = lista_cat;
+                        OcultarColumnas();
+
+                        //cambiar visibilidad de datagridviews
+                        dgvCategorias.Visible = true;
+                        dgvArticulos.Visible = false;
+                        dgvMarcas.Visible = false;
+
+                        //cambiar visibilidad de pictureboxs
+                        pbxArticulo.Visible = false;
+                        //pbxMarca.Visible = false;
+                    }
+                    catch (Exception ex)
+                    {
+
+                        MessageBox.Show("No se pudieron cargar categorias en la vista:\n " + ex.ToString());
+                    }
+                    break;
+                case 3: //mostrar vista de marcas
+                    MarcaBusiness mar_business = new MarcaBusiness();
+
+                    try
+                    {
+                        lista_mar = mar_business.Listar();
+                        dgvMarcas.DataSource = lista_mar;
+                        //CargarImagen(lista_mar[0].ImagenUrl);
+                        OcultarColumnas();
+
+                        //cambiar visibilidad de datagridviews
+                        dgvMarcas.Visible = true;
+                        dgvArticulos.Visible = false;
+                        dgvCategorias.Visible = false;
+
+                        //cambiar visibilidad de pictureboxs
+                        //pbxMarca.Visible = true;
+                        pbxArticulo.Visible = false;
+
+                    }
+                    catch (Exception ex)
+                    {
+
+                        MessageBox.Show("No se pudieron cargar marcas en la vista:\n " + ex.ToString());
+                    }
+                    break;
             }
         }
 
@@ -69,6 +140,22 @@ namespace Mi_Catalogo
             {
                 Articulo seleccionado = (Articulo)dgvArticulos.CurrentRow.DataBoundItem;
                 CargarImagen(seleccionado.ImagenUrl);
+            }
+        }
+
+        private void cbVista_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch(cbVista.SelectedItem)
+            {
+                case "Articulos":
+                    Cargar(1);
+                    break;
+                case "Categorias":
+                    Cargar(2);
+                    break;
+                case "Marcas":
+                    Cargar(3);
+                    break;
             }
         }
     }
